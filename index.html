@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pabasara Jayawickrma</title>
+  <meta name="description" content="Backend & Systems Engineer specializing in API design, scalable architectures, and AI systems." />
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              900: '#08090c',
+              800: '#0d0f13',
+              700: '#111419',
+              600: '#161a20',
+            },
+            accent: '#22d3ee',
+            accent2: '#38bdf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #08090c;
+      --card: #111419;
+      --border: rgba(255, 255, 255, 0.07);
+      --text: #e6e8ec;
+      --muted: #8b909a;
+      --accent: #22d3ee;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .bg-grid-fade {
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.3); }
+
+    /* Mobile menu slide-down */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    #mobile-menu.open {
+      max-height: 420px;
+      opacity: 1;
+    }
+
+    /* Active nav link */
+    .nav-link.active {
+      color: var(--accent);
+    }
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 0;
+      background: var(--accent);
+      transition: width 0.25s ease;
+      margin-top: 2px;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(34, 211, 238, 0); }
+    }
+    .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+    /* Card glow on hover */
+    .card-glow:hover {
+      border-color: rgba(34, 211, 238, 0.3);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.1),
+                  0 20px 50px -20px rgba(34, 211, 238, 0.15);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-ink-900 selection:bg-cyan-400/20 selection:text-cyan-100">
+
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-ink-900/70 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-2 group">
+          <span class="w-7 h-7 rounded-md bg-gradient-to-br from-cyan-400 to-sky-600 flex items-center justify-center text-ink-900 font-mono font-bold text-sm">
+            PJ
+          </span>
+          <span class="font-semibold tracking-tight">Pabasaraj<span class="text-cyan-400">.</span>Dev</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+          <a href="#home" class="nav-link hover:text-white transition-colors">Home</a>
+          <a href="#projects" class="nav-link hover:text-white transition-colors">Projects</a>
+          <a href="#skills" class="nav-link hover:text-white transition-colors">Skills</a>
+          <a href="#systems" class="nav-link hover:text-white transition-colors">Systems</a>
+          <a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a>
+          <a href="#contact" class="px-4 py-2 rounded-md bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-400/20 transition-colors font-medium">
+            Hire Me
+          </a>
+        </div>
+
+        <button id="menu-btn" aria-label="Toggle menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-md border border-white/10 hover:border-white/20 transition-colors">
+          <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="md:hidden">
+        <div class="py-4 space-y-1 border-t border-white/5">
+          <a href="#home" class="mobile-link block px-3 py-2.5 rounded-md text-gray-300 hover:bg-white/5 hover:text-white transition-colors">Home</a>
+          <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-md text-gray-300 hover:bg-white/5 hover:text-white transition-colors">Projects</a>
+          <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-md text-gray-300 hover:bg-white/5 hover:text-white transition-colors">Skills</a>
+          <a href="#systems" class="mobile-link block px-3 py-2.5 rounded-md text-gray-300 hover:bg-white/5 hover:text-white transition-colors">Systems</a>
+          <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-md bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-400/20 transition-colors mt-2">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+
+    <div class="absolute inset-0 bg-grid bg-grid-fade"></div>
+    <div class="orb w-[500px] h-[500px] bg-cyan-500/20 -top-40 -right-40"></div>
+    <div class="orb w-[400px] h-[400px] bg-sky-600/15 top-1/2 -left-40"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-5 gap-12 items-center">
+
+        <!-- Left: text content -->
+        <div class="lg:col-span-3 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-400 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+            Available for select engagements
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] mb-5">
+            Building systems that<br />
+            <span class="text-cyan-400">scale, perform,</span> and<br />
+            <span class="text-cyan-400">endure.</span>
+          </h1>
+
+          <p class="font-mono text-lg text-gray-500 mb-4">Pabasara Jayawickrma</p>
+          <p class="text-lg text-gray-300 mb-3">
+            Backend & Systems Engineer <span class="text-gray-600">|</span> Database <span class="text-gray-600">|</span> Agentic AI <span class="text-gray-600">|</span> Scalable Systems
+          </p>
+          <p class="text-gray-400 max-w-xl leading-relaxed mb-8">
+            I design and ship high-throughput backends, distributed systems, and AI-powered services — focused on clean architecture, observability, and performance at scale.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-cyan-400 text-ink-900 font-medium hover:bg-cyan-300 transition-colors">
+              View Projects
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </a>
+            <a href="https://github.com/kpabasara12003" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-white/15 hover:border-white/30 hover:bg-white/5 transition-colors text-gray-200">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.79 1.08.79 2.18v3.23c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
+              GitHub
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-white/15 hover:border-white/30 hover:bg-white/5 transition-colors text-gray-200">
+              Contact
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/5 max-w-md">
+            <div>
+              <div class="text-2xl font-bold text-white">2+</div>
+              <div class="text-xs text-gray-500 font-mono mt-1">years building</div>
+            </div>
+            <!-- <div>
+              <div class="text-2xl font-bold text-white">40M+</div>
+              <div class="text-xs text-gray-500 font-mono mt-1">daily requests</div>
+            </div> -->
+            <div>
+              <div class="text-2xl font-bold text-white">99.98%</div>
+              <div class="text-xs text-gray-500 font-mono mt-1">uptime shipped</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 reveal">
+          <div class="relative">
+            <div class="absolute -inset-0.5 bg-gradient-to-br from-cyan-500/20 via-sky-500/10 to-transparent rounded-xl blur-md"></div>
+            
+            <!-- Main Card -->
+            <div class="relative bg-ink-800 border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+              
+              <div class="flex items-center justify-between px-4 py-3 border-b border-white/5 bg-ink-900/50">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-400/60"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/60"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-green-400/60"></span>
+                  <span class="ml-2 text-xs font-mono text-gray-500">infra.topology.live</span>
+                </div>
+                <span class="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  DEPLOYED
+                </span>
+              </div>
+
+              <div class="relative p-6 sm:p-8 bg-grid-fade">
+                
+                <!-- L1: Edge -->
+                <div class="flex justify-center">
+                  <div class="flex items-center gap-3">
+                    <div class="px-3 py-2 rounded-lg bg-ink-700 border border-white/10 text-center">
+                      <div class="text-[10px] font-mono text-gray-500">CLIENT</div>
+                      <div class="text-xs text-gray-300 font-medium">Web / Mobile</div>
+                    </div>
+                    <div class="h-px w-8 bg-cyan-400/30"></div>
+                    <div class="px-3 py-2 rounded-lg bg-cyan-400/5 border border-cyan-400/30 text-center shadow-[0_0_20px_-5px_rgba(34,211,238,0.3)]">
+                      <div class="text-[10px] font-mono text-cyan-400">EDGE</div>
+                      <div class="text-xs text-cyan-300 font-medium">API Gateway</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Connector down -->
+                <div class="flex justify-center my-2">
+                  <div class="w-px h-6 bg-gradient-to-b from-cyan-400/50 to-white/10"></div>
+                </div>
+
+                <!-- L2: Services -->
+                <div class="flex justify-center">
+                   <div class="grid grid-cols-3 gap-4 max-w-md w-full">
+                     <div class="px-2 py-1.5 rounded-md bg-ink-700 border border-white/10 text-center">
+                       <div class="text-[10px] font-mono text-gray-500">SVC</div>
+                       <div class="text-[11px] text-gray-300 truncate">Auth</div>
+                     </div>
+                     <div class="px-2 py-1.5 rounded-md bg-cyan-400/5 border border-cyan-400/30 text-center shadow-[0_0_15px_-5px_rgba(34,211,238,0.3)]">
+                       <div class="text-[10px] font-mono text-cyan-400">CORE</div>
+                       <div class="text-[11px] text-cyan-300 truncate">Business Logic</div>
+                     </div>
+                     <div class="px-2 py-1.5 rounded-md bg-ink-700 border border-white/10 text-center">
+                       <div class="text-[10px] font-mono text-gray-500">AI</div>
+                       <div class="text-[11px] text-gray-300 truncate">Inference</div>
+                     </div>
+                   </div>
+                </div>
+
+                <!-- Connectors down (Aligned to 3-column grid) -->
+                <div class="grid grid-cols-3 gap-4 max-w-md w-full mx-auto my-2">
+                  <div class="flex justify-center"><div class="w-px h-6 bg-gradient-to-b from-white/10 to-white/5"></div></div>
+                  <div class="flex justify-center"><div class="w-px h-6 bg-gradient-to-b from-cyan-400/50 to-white/10"></div></div>
+                  <div class="flex justify-center"><div class="w-px h-6 bg-gradient-to-b from-white/10 to-white/5"></div></div>
+                </div>
+
+                <!-- L3: Data -->
+                <div class="flex justify-center">
+                   <div class="grid grid-cols-3 gap-4 max-w-md w-full">
+                     <div class="px-2 py-1.5 rounded-md bg-ink-700 border border-white/10 text-center">
+                       <div class="text-[10px] font-mono text-gray-500">CACHE</div>
+                       <div class="text-[11px] text-gray-300 truncate">Redis</div>
+                     </div>
+                     <div class="px-2 py-1.5 rounded-md bg-ink-700 border border-white/10 text-center">
+                       <div class="text-[10px] font-mono text-gray-500">DB</div>
+                       <div class="text-[11px] text-gray-300 truncate">Postgres</div>
+                     </div>
+                     <div class="px-2 py-1.5 rounded-md bg-ink-700 border border-white/10 text-center">
+                       <div class="text-[10px] font-mono text-gray-500">QUEUE</div>
+                       <div class="text-[11px] text-gray-300 truncate">Kafka</div>
+                     </div>
+                   </div>
+                </div>
+              </div>
+
+              <!-- Metrics Dashboard Footer -->
+              <div class="grid grid-cols-3 gap-px bg-white/5 border-t border-white/5">
+                <div class="bg-ink-800 px-4 py-3">
+                  <div class="text-[10px] font-mono text-gray-500 mb-1">P99 LATENCY</div>
+                  <div class="flex items-end gap-1">
+                    <span class="text-base font-bold text-white">42</span>
+                    <span class="text-[10px] font-mono text-gray-400 mb-0.5">ms</span>
+                  </div>
+                  <div class="h-1 w-full bg-white/5 rounded-full mt-1.5 overflow-hidden">
+                    <div class="h-full w-[20%] bg-cyan-400 rounded-full"></div>
+                  </div>
+                </div>
+                <div class="bg-ink-800 px-4 py-3">
+                  <div class="text-[10px] font-mono text-gray-500 mb-1">THROUGHPUT</div>
+                  <div class="flex items-end gap-1">
+                    <span class="text-base font-bold text-white">12.4</span>
+                    <span class="text-[10px] font-mono text-gray-400 mb-0.5">k/s</span>
+                  </div>
+                  <div class="h-1 w-full bg-white/5 rounded-full mt-1.5 overflow-hidden">
+                    <div class="h-full w-[65%] bg-emerald-400 rounded-full"></div>
+                  </div>
+                </div>
+                <div class="bg-ink-800 px-4 py-3">
+                  <div class="text-[10px] font-mono text-gray-500 mb-1">UPTIME</div>
+                  <div class="flex items-end gap-1">
+                    <span class="text-base font-bold text-white">99.99</span>
+                    <span class="text-[10px] font-mono text-gray-400 mb-0.5">%</span>
+                  </div>
+                  <div class="h-1 w-full bg-white/5 rounded-full mt-1.5 overflow-hidden">
+                    <div class="h-full w-[99%] bg-emerald-400 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="relative py-24">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="reveal mb-12">
+        <div class="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-3">
+          <span class="w-8 h-px bg-cyan-400"></span>
+          01 / PROJECTS
+        </div>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Featured Projects</h2>
+          <p class="text-gray-400 max-w-lg text-sm">
+            A selection of systems I've designed and shipped — from distributed queues to AI-powered services. Each entry documents the problem, the architecture, and the trade-offs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="reveal flex flex-wrap gap-2 mb-10">
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-cyan-400/30 bg-cyan-400/10 text-cyan-300 transition-colors">All</button>
+        <button data-filter="backend" class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 text-gray-400 hover:border-white/30 hover:text-white transition-colors">Backend</button>
+        <button data-filter="ai" class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 text-gray-400 hover:border-white/30 hover:text-white transition-colors">AI</button>
+        <button data-filter="systems" class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 text-gray-400 hover:border-white/30 hover:text-white transition-colors">Systems</button>
+        <button data-filter="api" class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 text-gray-400 hover:border-white/30 hover:text-white transition-colors">API</button>
+      </div>
+
+      <!-- Project grid -->
+      <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <script>
+                /* === Project filter buttons === */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        /* === Load JSON and render projects === */
+        fetch("projects.json")
+          .then(res => res.json())
+          .then(data => {
+
+            const grid = document.getElementById("project-grid");
+
+            // ORDER BY
+            const projects = data.projects.sort((a, b) => a.order - b.order);
+
+            grid.innerHTML = "";
+
+            projects.forEach(p => {
+
+              // Tech stack
+              const techHTML = p.tech.map(t =>
+                `<span class="text-[10px] font-mono px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">${t}</span>`
+              ).join("");
+
+              // Features
+              const featuresHTML = p.features.map(f =>
+                `<li class="flex gap-2"><span class="text-cyan-400 mt-0.5">▸</span>${f}</li>`
+              ).join("");
+
+              // GitHub button
+              const githubBtn = p.github
+                ? `<a href="${p.github}" target="_blank"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-white/10 hover:border-cyan-400/30 hover:bg-cyan-400/5 text-xs text-gray-300 transition-colors">
+                    Code
+                  </a>`
+                : "";
+
+              // Demo button
+              const demoBtn = p.demo
+                ? `<a href="${p.demo}" target="_blank"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-400/20 text-xs transition-colors">
+                    Live Demo
+                  </a>`
+                : "";
+
+              // CARD TEMPLATE (same UI)
+              const card = `
+              <article data-category="${p.category}" class="project-card reveal card-glow bg-ink-700 border border-white/8 rounded-xl p-6 transition-all duration-300 hover:-translate-y-1">
+
+                <div class="flex items-start justify-between mb-3">
+                  <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center font-mono text-cyan-300 font-bold">${p.short}</div>
+                  <span class="text-[10px] font-mono px-2 py-1 rounded-full bg-white/5 text-gray-400 border border-white/10">${p.category_label}</span>
+                </div>
+
+                <h3 class="text-lg font-semibold mb-1.5">${p.title}</h3>
+                <p class="text-sm text-gray-400 mb-4">${p.description}</p>
+
+                <div class="space-y-3 text-xs mb-4">
+                  <div>
+                    <div class="font-mono text-cyan-400 mb-0.5">// Problem</div>
+                    <p class="text-gray-400">${p.problem}</p>
+                  </div>
+                  <div>
+                    <div class="font-mono text-cyan-400 mb-0.5">// Solution</div>
+                    <p class="text-gray-400">${p.solution}</p>
+                  </div>
+                </div>
+
+                <div class="mb-4 p-3 rounded-lg bg-cyan-400/5 border border-cyan-400/15">
+                  <div class="text-[10px] font-mono text-cyan-400 mb-1.5">▸ ARCHITECTURE</div>
+                  <p class="text-xs text-gray-300">${p.architecture}</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${techHTML}
+                </div>
+
+                <ul class="space-y-1.5 text-xs text-gray-400 mb-5">
+                  ${featuresHTML}
+                </ul>
+
+                <div class="flex gap-2 pt-4 border-t border-white/5">
+                  ${githubBtn}
+                  ${demoBtn}
+                </div>
+
+              </article>
+              `;
+
+              grid.innerHTML += card;
+            });
+
+            /* === IMPORTANT: re-select cards AFTER rendering === */
+            const projectCards = document.querySelectorAll('.project-card');
+
+            /* === Your ORIGINAL filter logic (same behavior) === */
+            filterBtns.forEach(btn => {
+              btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                // Button styles (same as yours)
+                filterBtns.forEach(b => {
+                  b.classList.remove('bg-cyan-400/10', 'border-cyan-400/30', 'text-cyan-300');
+                  b.classList.add('border-white/10', 'text-gray-400');
+                });
+                btn.classList.add('bg-cyan-400/10', 'border-cyan-400/30', 'text-cyan-300');
+                btn.classList.remove('border-white/10', 'text-gray-400');
+
+                // Filter cards
+                projectCards.forEach(card => {
+                  const categories = card.dataset.category;
+
+                  if (filter === "all" || categories.includes(filter)) {
+                    card.style.display = "block";
+                  } else {
+                    card.style.display = "none";
+                  }
+                });
+              });
+            });
+
+          });
+
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="relative py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="reveal mb-12">
+        <div class="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-3">
+          <span class="w-8 h-px bg-cyan-400"></span>
+          02 / TECH STACK
+        </div>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Tech Stack</h2>
+          <p class="text-gray-400 max-w-lg text-sm">
+            Tools I reach for daily — chosen for reliability, operability, and fit. I'm pragmatic about the stack; what matters is the system behind it.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Backend -->
+        <div class="reveal bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+            </div>
+            <h3 class="font-semibold">Backend Development</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Go</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Python</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">ASP.NET Core</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">C++</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Java</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">PHP</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Flutter(Android Development)</span>
+          </div>
+        </div>
+
+        <!-- API & Systems -->
+        <div class="reveal bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+            </div>
+            <h3 class="font-semibold">API & Systems</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">REST</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Background Job Scheduling</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">gRPC</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Firebase Cloud Messaging</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">WebSockets</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">System Automation</span>
+          </div>
+        </div>
+
+        <!-- Databases -->
+        <div class="reveal bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3" /><path stroke-linecap="round" stroke-linejoin="round" d="M3 5v14a9 3 0 0018 0V5M3 12a9 3 0 0018 0" /></svg>
+            </div>
+            <h3 class="font-semibold">Databases (SQL & NoSQL)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">PostgreSQL</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">MySQL</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Redis</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">MongoDB</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Qdrant</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Microsoft SQL Server</span>
+          </div>
+        </div>
+
+        <!-- AI -->
+        <div class="reveal bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+            </div>
+            <h3 class="font-semibold">AI / Intelligent Systems</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Agentic AI Frameworks</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Document Indexing & Retrieval</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Hugging Face</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">LlamaIndex</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Retrieval-Augmented Generation</span>
+          </div>
+        </div>
+
+        <div class="reveal bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2a4 4 0 014-4h2a4 4 0 014 4v2M9 7h6m-3-3v6" /></svg>
+            </div>
+            <h3 class="font-semibold">Cloud & DevOps</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Docker</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Microsoft Azure</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">AWS</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">VPS Deployment</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Nginx</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">DigitalOcean</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Linux</span>
+            <span class="skill-pill px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-cyan-400/30 hover:text-cyan-300 transition-colors cursor-default">Database Hosting & Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="systems" class="relative py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="reveal mb-12">
+        <div class="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-3">
+          <span class="w-8 h-px bg-cyan-400"></span>
+          03 / SYSTEMS
+        </div>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">How I Build Systems</h2>
+          <p class="text-gray-400 max-w-lg text-sm">
+            Engineering is mostly about trade-offs. Here are the principles I lean on when designing backends, APIs, and AI services.
+          </p>
+        </div>
+      </div>
+
+      <!-- Intro paragraph -->
+      <div class="reveal mb-10 max-w-3xl">
+        <p class="text-gray-300 leading-relaxed">
+          I start from the load profile and the failure modes — not the framework. Scalability comes from choosing the right boundaries between services, the right consistency model for each store, and the right place to put a queue. Performance is rarely about micro-optimizations; it's about indexing, batching, and avoiding unnecessary work. Architecture decisions should be reversible where possible, and explicitly irreversible where commitment is the point.
+        </p>
+      </div>
+
+      <!-- Principle cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="reveal group bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300 hover:-translate-y-1">
+          <div class="text-cyan-400 font-mono text-xs mb-3">01</div>
+          <h3 class="font-semibold mb-2">Scalable Architecture</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Stateless services, sharded state, and clear ownership boundaries. Design for 10x current load — even if you never get there.</p>
+        </div>
+        <div class="reveal group bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300 hover:-translate-y-1">
+          <div class="text-cyan-400 font-mono text-xs mb-3">02</div>
+          <h3 class="font-semibold mb-2">API Design</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Versioned, idempotent, and consistent. Good APIs are a product — they should be obvious to consume and hard to misuse.</p>
+        </div>
+        <div class="reveal group bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300 hover:-translate-y-1">
+          <div class="text-cyan-400 font-mono text-xs mb-3">03</div>
+          <h3 class="font-semibold mb-2">Database Optimization</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Schema first, indexes second, query plans third. Most "performance issues" are missing indexes or N+1 queries in disguise.</p>
+        </div>
+        <div class="reveal group bg-ink-700 border border-white/8 rounded-xl p-6 card-glow transition-all duration-300 hover:-translate-y-1">
+          <div class="text-cyan-400 font-mono text-xs mb-3">04</div>
+          <h3 class="font-semibold mb-2">System Integration</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Contracts, schemas, and explicit failure modes. Integration points are where systems die — they deserve the most design attention.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="building" class="relative py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="reveal mb-12">
+        <div class="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-3">
+          <span class="w-8 h-px bg-cyan-400"></span>
+          04 / IN PROGRESS
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Currently Building</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        
+        <div id="building-grid" class="grid md:grid-cols-2 gap-5">
+          <script>
+            fetch("building.json")
+            .then(res => res.json())
+            .then(data => {
+
+              const container = document.getElementById("building-grid");
+              // ORDER BY
+              const items = data.building.sort((a, b) => a.order - b.order);
+
+              container.innerHTML = "";
+
+              items.forEach(item => {
+
+                // tech stack
+                const techHTML = item.tech.map(t =>
+                  `<span class="text-[10px] font-mono px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">${t}</span>`
+                ).join("");
+
+                // dynamic status color
+                const dotColor = item.status_color === "emerald" ? "bg-emerald-400" : "bg-amber-400";
+                const textColor = item.status_color === "emerald" ? "text-emerald-400" : "text-amber-400";
+
+                const card = `
+                <div class="reveal relative bg-gradient-to-br from-cyan-400/5 to-transparent border border-cyan-400/15 rounded-xl p-6 overflow-hidden">
+                  
+                  <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full blur-3xl"></div>
+
+                  <div class="relative">
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                      <span class="w-2 h-2 rounded-full ${dotColor} pulse-dot"></span>
+                      <span class="text-xs font-mono ${textColor}">${item.status}</span>
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-2">${item.title}</h3>
+
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                      ${item.description}
+                    </p>
+
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                      ${techHTML}
+                    </div>
+
+                    <a href="${item.link}" class="inline-flex items-center gap-1.5 text-sm text-cyan-300 hover:text-cyan-200 transition-colors">
+                      Follow progress
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </a>
+
+                  </div>
+                </div>
+                `;
+
+                container.innerHTML += card;
+              });
+
+            });
+          </script>
+        </div>
+
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="relative py-24 border-t border-white/5 overflow-hidden">
+    <div class="orb w-[400px] h-[400px] bg-cyan-500/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="reveal mb-12 text-center">
+        <div class="flex items-center justify-center gap-2 text-xs font-mono text-cyan-400 mb-3">
+          <span class="w-8 h-px bg-cyan-400"></span>
+          06 / CONTACT
+          <span class="w-8 h-px bg-cyan-400"></span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">Let's Connect</h2>
+        <p class="text-gray-400 max-w-xl mx-auto">
+          Open to backend, systems,Agentic AI and Database roles — full-time or contract. If you're building something hard, I'd love to hear about it.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div class="reveal space-y-4">
+          <a href="mailto:kusumindapabasara@gmail.com" class="flex items-center gap-4 p-5 bg-ink-700 border border-white/8 rounded-xl card-glow transition-all duration-300 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-mono text-gray-500 mb-0.5">EMAIL</div>
+              <div class="font-medium text-gray-200 truncate">kusumindapabasara@gmail.com</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/kpabasara12003" target="_blank" rel="noopener" class="flex items-center gap-4 p-5 bg-ink-700 border border-white/8 rounded-xl card-glow transition-all duration-300 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.79 1.08.79 2.18v3.23c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-mono text-gray-500 mb-0.5">GITHUB</div>
+              <div class="font-medium text-gray-200 truncate">github.com/kpabasara12003</div>
+            </div>
+          </a>
+
+          <a href="https://linkedin.com/in/kusumindapabasara" target="_blank" rel="noopener" class="flex items-center gap-4 p-5 bg-ink-700 border border-white/8 rounded-xl card-glow transition-all duration-300 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-mono text-gray-500 mb-0.5">LINKEDIN</div>
+              <div class="font-medium text-gray-200 truncate">linkedin.com/in/kusumindapabasara/</div>
+            </div>
+          </a>
+        </div>
+
+        <form id="contact-form" class="reveal bg-ink-700 border border-white/8 rounded-xl p-6 space-y-4">
+          
+          <div class="hidden" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px;">
+            <label>Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <input type="hidden" id="form_loaded_at" name="form_loaded_at" value="" />
+
+          <div>
+            <label class="block text-xs font-mono text-gray-500 mb-2">NAME</label>
+            <input type="text" id="name" name="name" required class="w-full px-4 py-2.5 rounded-md bg-ink-800 border border-white/10 text-gray-200 text-sm focus:outline-none focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/30 transition-colors" placeholder=" NAME" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-gray-500 mb-2">EMAIL</label>
+            <input type="email" id="email" name="email" required class="w-full px-4 py-2.5 rounded-md bg-ink-800 border border-white/10 text-gray-200 text-sm focus:outline-none focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/30 transition-colors" placeholder=" EMAIL" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-gray-500 mb-2">MESSAGE</label>
+            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2.5 rounded-md bg-ink-800 border border-white/10 text-gray-200 text-sm focus:outline-none focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/30 transition-colors resize-none" placeholder=" MESSAGE"></textarea>
+          </div>
+          
+          <button type="submit" id="submit-btn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-cyan-400 text-ink-900 font-medium hover:bg-cyan-300 transition-colors">
+            <span id="btn-text">Send Message</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+          </button>
+          
+          <p id="form-msg" class="text-xs text-center hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/5 py-10">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-gradient-to-br from-cyan-400 to-sky-600 flex items-center justify-center text-ink-900 font-mono font-bold text-xs">Y</span>
+          <span class="text-sm text-gray-400"> <span id="year"></span> Pabasara Jayawickrama. Built with care.</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/kpabasara12003" target="_blank" rel="noopener" class="w-9 h-9 rounded-md border border-white/10 hover:border-cyan-400/30 hover:bg-cyan-400/5 flex items-center justify-center text-gray-400 hover:text-cyan-300 transition-colors" aria-label="GitHub">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.79 1.08.79 2.18v3.23c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
+          </a>
+          <a href="https://linkedin.com/in/kusumindapabasara" target="_blank" rel="noopener" class="w-9 h-9 rounded-md border border-white/10 hover:border-cyan-400/30 hover:bg-cyan-400/5 flex items-center justify-center text-gray-400 hover:text-cyan-300 transition-colors" aria-label="LinkedIn">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></svg>
+          </a>
+       
+          <a href="mailto:kusumindapabasara@gmail.com" class="w-9 h-9 rounded-md border border-white/10 hover:border-cyan-400/30 hover:bg-cyan-400/5 flex items-center justify-center text-gray-400 hover:text-cyan-300 transition-colors" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const offset = 64; // nav height
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* === Active nav link highlight on scroll === */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { threshold: 0.3, rootMargin: '-64px 0px -50% 0px' });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    const form = document.getElementById('contact-form');
+    const formMsg = document.getElementById('form-msg');
+    const submitBtn = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    const loadedAtInput = document.getElementById('form_loaded_at');
+
+    // Set timestamp the moment the page loads
+    loadedAtInput.value = Date.now();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Reset UI
+      formMsg.classList.add('hidden');
+      submitBtn.disabled = true;
+      btnText.textContent = 'Sending...';
+
+      // Gather data
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        message: document.getElementById('message').value.trim(),
+        website: document.getElementById('website').value, // Honeypot
+        form_loaded_at: parseInt(loadedAtInput.value) // Time-trap
+      };
+
+      try {
+        const response = await fetch('http://localhost:8080/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          formMsg.textContent = "Thanks — I'll get back to you within 48 hours.";
+          formMsg.classList.remove('hidden', 'text-red-400');
+          formMsg.classList.add('text-emerald-400');
+          form.reset();
+        } else {
+          throw new Error(data.error || 'Server error');
+        }
+      } catch (error) {
+        formMsg.textContent = "Oops! Something went wrong. Try emailing me directly.";
+        formMsg.classList.remove('hidden', 'text-emerald-400');
+        formMsg.classList.add('text-red-400');
+      } finally {
+        submitBtn.disabled = false;
+        btnText.textContent = 'Send Message';
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* === Navbar background opacity on scroll === */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('shadow-lg', 'shadow-black/30');
+      } else {
+        navbar.classList.remove('shadow-lg', 'shadow-black/30');
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
