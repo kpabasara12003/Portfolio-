@@ -165,6 +165,9 @@
           <a href="#contact" class="px-4 py-2 rounded-md bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-400/20 transition-colors font-medium">
             Hire Me
           </a>
+           <a href="#contact" class="px-4 py-2 rounded-md bg-green-400/10 border border-green-400/30 text-green-300 hover:bg-green-400/20 transition-colors font-medium">
+            Hire Me
+          </a>
         </div>
 
         <button id="menu-btn" aria-label="Toggle menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-md border border-white/10 hover:border-white/20 transition-colors">
@@ -403,131 +406,7 @@
       </div>
 
       <!-- Project grid -->
-      <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <script>
-                /* === Project filter buttons === */
-        const filterBtns = document.querySelectorAll('.filter-btn');
-
-        /* === Load JSON and render projects === */
-        fetch("projects.json")
-          .then(res => res.json())
-          .then(data => {
-
-            const grid = document.getElementById("project-grid");
-
-            // ORDER BY
-            const projects = data.projects.sort((a, b) => a.order - b.order);
-
-            grid.innerHTML = "";
-
-            projects.forEach(p => {
-
-              // Tech stack
-              const techHTML = p.tech.map(t =>
-                `<span class="text-[10px] font-mono px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">${t}</span>`
-              ).join("");
-
-              // Features
-              const featuresHTML = p.features.map(f =>
-                `<li class="flex gap-2"><span class="text-cyan-400 mt-0.5">▸</span>${f}</li>`
-              ).join("");
-
-              // GitHub button
-              const githubBtn = p.github
-                ? `<a href="${p.github}" target="_blank"
-                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-white/10 hover:border-cyan-400/30 hover:bg-cyan-400/5 text-xs text-gray-300 transition-colors">
-                    Code
-                  </a>`
-                : "";
-
-              // Demo button
-              const demoBtn = p.demo
-                ? `<a href="${p.demo}" target="_blank"
-                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-400/20 text-xs transition-colors">
-                    Live Demo
-                  </a>`
-                : "";
-
-              // CARD TEMPLATE (same UI)
-              const card = `
-              <article data-category="${p.category}" class="project-card reveal card-glow bg-ink-700 border border-white/8 rounded-xl p-6 transition-all duration-300 hover:-translate-y-1">
-
-                <div class="flex items-start justify-between mb-3">
-                  <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center font-mono text-cyan-300 font-bold">${p.short}</div>
-                  <span class="text-[10px] font-mono px-2 py-1 rounded-full bg-white/5 text-gray-400 border border-white/10">${p.category_label}</span>
-                </div>
-
-                <h3 class="text-lg font-semibold mb-1.5">${p.title}</h3>
-                <p class="text-sm text-gray-400 mb-4">${p.description}</p>
-
-                <div class="space-y-3 text-xs mb-4">
-                  <div>
-                    <div class="font-mono text-cyan-400 mb-0.5">// Problem</div>
-                    <p class="text-gray-400">${p.problem}</p>
-                  </div>
-                  <div>
-                    <div class="font-mono text-cyan-400 mb-0.5">// Solution</div>
-                    <p class="text-gray-400">${p.solution}</p>
-                  </div>
-                </div>
-
-                <div class="mb-4 p-3 rounded-lg bg-cyan-400/5 border border-cyan-400/15">
-                  <div class="text-[10px] font-mono text-cyan-400 mb-1.5">▸ ARCHITECTURE</div>
-                  <p class="text-xs text-gray-300">${p.architecture}</p>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  ${techHTML}
-                </div>
-
-                <ul class="space-y-1.5 text-xs text-gray-400 mb-5">
-                  ${featuresHTML}
-                </ul>
-
-                <div class="flex gap-2 pt-4 border-t border-white/5">
-                  ${githubBtn}
-                  ${demoBtn}
-                </div>
-
-              </article>
-              `;
-
-              grid.innerHTML += card;
-            });
-
-            /* === IMPORTANT: re-select cards AFTER rendering === */
-            const projectCards = document.querySelectorAll('.project-card');
-
-            /* === Your ORIGINAL filter logic (same behavior) === */
-            filterBtns.forEach(btn => {
-              btn.addEventListener('click', () => {
-                const filter = btn.dataset.filter;
-
-                // Button styles (same as yours)
-                filterBtns.forEach(b => {
-                  b.classList.remove('bg-cyan-400/10', 'border-cyan-400/30', 'text-cyan-300');
-                  b.classList.add('border-white/10', 'text-gray-400');
-                });
-                btn.classList.add('bg-cyan-400/10', 'border-cyan-400/30', 'text-cyan-300');
-                btn.classList.remove('border-white/10', 'text-gray-400');
-
-                // Filter cards
-                projectCards.forEach(card => {
-                  const categories = card.dataset.category;
-
-                  if (filter === "all" || categories.includes(filter)) {
-                    card.style.display = "block";
-                  } else {
-                    card.style.display = "none";
-                  }
-                });
-              });
-            });
-
-          });
-
-        </script>
-      </div>
+      <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
@@ -699,73 +578,7 @@
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Currently Building</h2>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-5">
-        
-        <div id="building-grid" class="grid md:grid-cols-2 gap-5">
-          <script>
-            fetch("building.json")
-            .then(res => res.json())
-            .then(data => {
-
-              const container = document.getElementById("building-grid");
-              // ORDER BY
-              const items = data.building.sort((a, b) => a.order - b.order);
-
-              container.innerHTML = "";
-
-              items.forEach(item => {
-
-                // tech stack
-                const techHTML = item.tech.map(t =>
-                  `<span class="text-[10px] font-mono px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">${t}</span>`
-                ).join("");
-
-                // dynamic status color
-                const dotColor = item.status_color === "emerald" ? "bg-emerald-400" : "bg-amber-400";
-                const textColor = item.status_color === "emerald" ? "text-emerald-400" : "text-amber-400";
-
-                const card = `
-                <div class="reveal relative bg-gradient-to-br from-cyan-400/5 to-transparent border border-cyan-400/15 rounded-xl p-6 overflow-hidden">
-                  
-                  <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full blur-3xl"></div>
-
-                  <div class="relative">
-                    
-                    <div class="flex items-center gap-2 mb-4">
-                      <span class="w-2 h-2 rounded-full ${dotColor} pulse-dot"></span>
-                      <span class="text-xs font-mono ${textColor}">${item.status}</span>
-                    </div>
-
-                    <h3 class="text-xl font-semibold mb-2">${item.title}</h3>
-
-                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
-                      ${item.description}
-                    </p>
-
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                      ${techHTML}
-                    </div>
-
-                    <a href="${item.link}" class="inline-flex items-center gap-1.5 text-sm text-cyan-300 hover:text-cyan-200 transition-colors">
-                      Follow progress
-                      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </a>
-
-                  </div>
-                </div>
-                `;
-
-                container.innerHTML += card;
-              });
-
-            });
-          </script>
-        </div>
-
-        
-      </div>
+      <div id="building-grid" class="grid md:grid-cols-2 gap-5"></div>
     </div>
   </section>
 
@@ -965,7 +778,7 @@
       };
 
       try {
-        const response = await fetch('http://localhost:8080/api/contact', {
+        const response = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -1002,6 +815,168 @@
         navbar.classList.remove('shadow-lg', 'shadow-black/30');
       }
     }, { passive: true });
+
+
+
+    (async function initDynamicGrids() {
+      try {
+        // ---- Projects ----
+        const projectsRes = await fetch('projects.json');
+        if (!projectsRes.ok) throw new Error('Failed to load projects.json');
+        const projectsData = await projectsRes.json();
+
+        const projectGrid = document.getElementById('project-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        if (projectGrid && Array.isArray(projectsData.projects)) {
+          const projects = projectsData.projects.slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+          const frag = document.createDocumentFragment();
+          projects.forEach(p => {
+            const article = document.createElement('article');
+            article.className = 'project-card reveal card-glow bg-ink-700 border border-white/8 rounded-xl p-6 transition-all duration-300 hover:-translate-y-1';
+            article.dataset.category = p.category || '';
+
+            const techHTML = (Array.isArray(p.tech) ? p.tech : []).map(t =>
+              `<span class="text-[10px] font-mono px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">${t}</span>`
+            ).join('');
+
+            const featuresHTML = (Array.isArray(p.features) ? p.features : []).map(f =>
+              `<li class="flex gap-2"><span class="text-cyan-400 mt-0.5">&#9656;</span>${f}</li>`
+            ).join('');
+
+            const githubBtn = p.github
+              ? `<a href="${p.github}" target="_blank" rel="noopener"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-white/10 hover:border-cyan-400/30 hover:bg-cyan-400/5 text-xs text-gray-300 transition-colors">
+                  Code
+                </a>`
+              : '';
+
+            const demoBtn = p.demo
+              ? `<a href="${p.demo}" target="_blank" rel="noopener"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-400/20 text-xs transition-colors">
+                  Live Demo
+                </a>`
+              : '';
+
+            article.innerHTML = `
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center font-mono text-cyan-300 font-bold">${p.short || '&#9670;'}</div>
+                <span class="text-[10px] font-mono px-2 py-1 rounded-full bg-white/5 text-gray-400 border border-white/10">${p.category_label || 'Project'}</span>
+              </div>
+
+              <h3 class="text-lg font-semibold mb-1.5">${p.title || ''}</h3>
+              <p class="text-sm text-gray-400 mb-4">${p.description || ''}</p>
+
+              <div class="space-y-3 text-xs mb-4">
+                <div>
+                  <div class="font-mono text-cyan-400 mb-0.5">// Problem</div>
+                  <p class="text-gray-400">${p.problem || ''}</p>
+                </div>
+                <div>
+                  <div class="font-mono text-cyan-400 mb-0.5">// Solution</div>
+                  <p class="text-gray-400">${p.solution || ''}</p>
+                </div>
+              </div>
+
+              <div class="mb-4 p-3 rounded-lg bg-cyan-400/5 border border-cyan-400/15">
+                <div class="text-[10px] font-mono text-cyan-400 mb-1.5">&#9656; ARCHITECTURE</div>
+                <p class="text-xs text-gray-300">${p.architecture || ''}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-4">${techHTML}</div>
+
+              <ul class="space-y-1.5 text-xs text-gray-400 mb-5">${featuresHTML}</ul>
+
+              <div class="flex gap-2 pt-4 border-t border-white/5">
+                ${githubBtn}
+                ${demoBtn}
+              </div>
+            `;
+            frag.appendChild(article);
+          });
+
+          projectGrid.innerHTML = '';
+          projectGrid.appendChild(frag);
+
+          // Re-observe new reveal items
+          projectGrid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+          // Wire filters
+          filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              const filter = btn.dataset.filter || 'all';
+
+              filterBtns.forEach(b => {
+                b.classList.remove('bg-cyan-400/10', 'border-cyan-400/30', 'text-cyan-300');
+                b.classList.add('border-white/10', 'text-gray-400');
+              });
+              btn.classList.add('bg-cyan-400/10', 'border-cyan-400/30', 'text-cyan-300');
+              btn.classList.remove('border-white/10', 'text-gray-400');
+
+              document.querySelectorAll('.project-card').forEach(card => {
+                const cats = card.dataset.category || '';
+                card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+              });
+            });
+          });
+        }
+
+        // ---- Building ----
+        const buildingRes = await fetch('building.json');
+        if (!buildingRes.ok) throw new Error('Failed to load building.json');
+        const buildingData = await buildingRes.json();
+
+        const buildingGrid = document.getElementById('building-grid');
+        if (buildingGrid && Array.isArray(buildingData.building)) {
+          const items = buildingData.building.slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+          const frag = document.createDocumentFragment();
+          items.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'reveal relative bg-gradient-to-br from-cyan-400/5 to-transparent border border-cyan-400/15 rounded-xl p-6 overflow-hidden';
+
+            const techHTML = (Array.isArray(item.tech) ? item.tech : []).map(t =>
+              `<span class="text-[10px] font-mono px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">${t}</span>`
+            ).join('');
+
+            const dotColor = item.status_color === 'emerald' ? 'bg-emerald-400' : 'bg-amber-400';
+            const textColor = item.status_color === 'emerald' ? 'text-emerald-400' : 'text-amber-400';
+
+            div.innerHTML = `
+              <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full blur-3xl"></div>
+              <div class="relative">
+                <div class="flex items-center gap-2 mb-4">
+                  <span class="w-2 h-2 rounded-full ${dotColor} pulse-dot"></span>
+                  <span class="text-xs font-mono ${textColor}">${item.status || ''}</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">${item.title || ''}</h3>
+                <p class="text-sm text-gray-400 mb-4 leading-relaxed">${item.description || ''}</p>
+                <div class="flex flex-wrap gap-1.5 mb-4">${techHTML}</div>
+                ${item.link ? `
+                  <a href="${item.link}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm text-cyan-300 hover:text-cyan-200 transition-colors">
+                    Follow progress
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                ` : ''}
+              </div>
+            `;
+            frag.appendChild(div);
+          });
+
+          buildingGrid.innerHTML = '';
+          buildingGrid.appendChild(frag);
+
+          // Re-observe new reveal items
+          buildingGrid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        }
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error('Dynamic grid load failed:', err);
+      }
+    })();
   </script>
 </body>
 </html>

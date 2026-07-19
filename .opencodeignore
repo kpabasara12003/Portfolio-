@@ -1,0 +1,3 @@
+# Block OpenCode from wasting tokens on heavy folders
+.git/
+node_modules/
