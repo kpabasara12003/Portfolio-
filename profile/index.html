@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pabasara Jayawickrama</title>
+  <meta name="description"
+    content="Backend Software Engineer Portfolio. Scalable backend systems, RESTful APIs, system design, AI applications, cloud computing and databases,">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray text-gray-100 antialiased overflow-hidden">
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-gray-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:top-4 focus:left-4">
+    Skip to content
+  </a>
+
+  <!-- Background layers -->
+  <div id="bg-layer" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-noise"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Cursor Sparkle Canvas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <div id="app" class="relative z-10 flex h-screen">
+    <!-- Floating Sidebar -->
+    <aside id="sidebar"
+      class="hidden md:flex flex-col items-center justify-between py-6 px-3 glass rounded-2xl m-4 w-16 shrink-0">
+      <div class="flex flex-col gap-2 items-center">
+        <div class="sidebar-logo" title="Portfolio">
+          <i data-lucide="pen-tool" class="w-4 h-4 text-primary"></i>
+        </div>
+      </div>
+      <nav aria-label="Primary" class="flex flex-col gap-2 items-center">
+        <button type="button" data-card="about" class="nav-item" aria-label="About" title="About">
+          <i data-lucide="user" class="w-5 h-5"></i>
+        </button>
+        <button type="button" data-card="skills" class="nav-item" aria-label="Skills" title="Skills">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </button>
+        <button type="button" data-card="projects" class="nav-item" aria-label="Projects" title="Projects">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        </button>
+        <button type="button" data-card="experience" class="nav-item" aria-label="Experience" title="Experience">
+          <i data-lucide="briefcase" class="w-5 h-5"></i>
+        </button>
+
+        <button type="button" data-card="contact" class="nav-item" aria-label="Contact" title="Contact">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+        </button>
+      </nav>
+      <div class="flex flex-col gap-2 items-center">
+        <button type="button" id="theme-toggle" class="nav-item" aria-label="Toggle theme" title="Toggle dark/light">
+          <i data-lucide="sun-moon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main" class="flex-1 flex flex-col h-full overflow-y-auto md:overflow-hidden">
+      <!-- Top Navigation (Mobile) -->
+      <header class="md:hidden flex items-center justify-between px-6 py-4 shrink-0">
+        <div class="flex items-center gap-2">
+          <div class="sidebar-logo">
+            <i data-lucide="pen-tool" class="w-4 h-4 text-primary"></i>
+          </div>
+          <span class="font-display font-semibold text-lg gradient-text">Portfolio</span>
+        </div>
+        <button id="mobile-menu-toggle" class="nav-item" aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </header>
+
+      <!-- Dashboard Area -->
+      <div class="flex-1 px-4 pb-4 md:px-8 md:py-6 grid place-items-center">
+        <div id="dashboard" class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-min">
+
+          <!-- Profile Hero Card -->
+          <div id="profile-card"
+            class="col-span-1 md:col-span-8 glass rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-8 reveal-up"
+            data-tilt data-tilt-max="5" data-tilt-speed="500" data-tilt-glare data-tilt-max-glare="0.08">
+            <div class="relative shrink-0">
+              <div class="w-20 h-20 md:w-28 md:h-28 rounded-2xl overflow-hidden ring-2 ring-offset-2"
+                style="border-color: var(--primary-border); --tw-ring-offset-color: var(--bg)">
+                <img id="profile-img" src="assets/profile.jpg" alt="Profile Photo" class="w-full h-full object-cover" />
+                <div id="profile-img-fallback" class="hidden w-full h-full flex items-center justify-center"
+                  style="background: var(--primary-dim)">
+                  <i data-lucide="user" class="w-10 h-10 text-primary"></i>
+                </div>
+              </div>
+              <span id="status-indicator" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2"
+                style="background: var(--primary); border-color: var(--bg)" aria-label="Status"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span id="status-badge"
+                  class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                  style="background: var(--primary-dim); color: var(--primary); border: 1px solid var(--primary-border)"></span>
+              </div>
+              <h1 id="profile-name" class="font-display text-2xl md:text-3xl font-bold tracking-tight"></h1>
+              <p id="profile-title" class="text-sm md:text-base mt-1 text-gray-400"></p>
+              <div id="typed-container" class="text-sm md:text-base mt-2 font-medium min-h-[1.5em] gradient-text"
+                aria-live="polite">
+                <span id="typed-text"></span>
+              </div>
+              <p id="profile-desc" class="text-sm mt-3 text-gray-400 max-w-lg leading-relaxed"></p>
+              <div class="flex flex-wrap items-center gap-3 mt-5">
+                <a id="btn-resume" href="#" target="_blank" class="btn-primary">
+                  <i data-lucide="download" class="w-4 h-4"></i>Resume
+                </a>
+                <a id="btn-github" href="#" target="_blank" class="btn-secondary" aria-label="GitHub">
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+                <a id="btn-linkedin" href="#" target="_blank" class="btn-secondary" aria-label="LinkedIn">
+                  <i data-lucide="linkedin" class="w-4 h-4"></i>
+                </a>
+                <a id="btn-dribbble" href="#" target="_blank" class="btn-secondary" aria-label="Dribbble">
+                  <i data-lucide="dribbble" class="w-4 h-4"></i>
+                </a>
+                <button id="btn-email" class="btn-secondary" aria-label="Copy Email">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Card -->
+          <button
+            class="dashboard-card col-span-1 md:col-span-4 glass rounded-2xl p-5 text-left cursor-pointer group reveal-up"
+            data-card="contact" aria-label="Open Contact">
+            <div class="flex items-center justify-between">
+              <div class="p-2 rounded-lg"
+                style="background: var(--primary-dim); border: 1px solid var(--primary-border)">
+                <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+              </div>
+              <i data-lucide="arrow-up-right"
+                class="w-4 h-4 text-gray-500 group-hover:text-primary transition-colors"></i>
+            </div>
+            <h2 class="font-display font-semibold text-lg mt-4">Let's Connect</h2>
+            <p class="text-sm mt-1 text-gray-400">Open to collaborations & new adventures.</p>
+            <div id="contact-preview" class="mt-4 flex items-center gap-3"></div>
+          </button>
+
+          <!-- About Card -->
+          <!-- About Card -->
+          <button class="dashboard-card col-span-1 md:col-span-3 glass rounded-2xl p-5 text-left cursor-pointer group reveal-up" data-card="about" aria-label="Open About">
+            <div class="flex items-center justify-between">
+              <div class="p-2 rounded-lg" style="background: var(--primary-dim); border: 1px solid var(--primary-border)">
+                <i data-lucide="user" class="w-5 h-5 text-primary"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 group-hover:text-primary transition-colors"></i>
+            </div>
+            <h2 class="font-display font-semibold text-lg mt-4">About</h2>
+            <p class="text-sm mt-2 text-gray-400 line-clamp-2" id="about-teaser"></p>
+          </button>
+
+          <!-- Skills Card -->
+          <button class="dashboard-card col-span-1 md:col-span-3 glass rounded-2xl p-5 text-left cursor-pointer group reveal-up" data-card="skills" aria-label="Open Skills">
+            <div class="flex items-center justify-between">
+              <div class="p-2 rounded-lg" style="background: var(--primary-dim); border: 1px solid var(--primary-border)">
+                <i data-lucide="layers" class="w-5 h-5 text-primary"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 group-hover:text-primary transition-colors"></i>
+            </div>
+            <h2 class="font-display font-semibold text-lg mt-4">Skills</h2>
+            <div id="skills-preview" class="mt-3 flex flex-wrap gap-2"></div>
+          </button>
+
+          <!-- Projects Card -->
+          <button class="dashboard-card col-span-1 md:col-span-3 glass rounded-2xl p-5 text-left cursor-pointer group reveal-up" data-card="projects" aria-label="Open Projects">
+            <div class="flex items-center justify-between">
+              <div class="p-2 rounded-lg" style="background: var(--primary-dim); border: 1px solid var(--primary-border)">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 text-primary"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 group-hover:text-primary transition-colors"></i>
+            </div>
+            <h2 class="font-display font-semibold text-lg mt-4">Projects</h2>
+            <div id="projects-preview" class="mt-3 space-y-2"></div>
+          </button>
+
+          <!-- Experience Card -->
+          <button class="dashboard-card col-span-1 md:col-span-3 glass rounded-2xl p-5 text-left cursor-pointer group reveal-up" data-card="experience" aria-label="Open Experience">
+            <div class="flex items-center justify-between">
+              <div class="p-2 rounded-lg" style="background: var(--primary-dim); border: 1px solid var(--primary-border)">
+                <i data-lucide="briefcase" class="w-5 h-5 text-primary"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 group-hover:text-primary transition-colors"></i>
+            </div>
+            <h2 class="font-display font-semibold text-lg mt-4">Experience</h2>
+            <div id="experience-preview" class="mt-3 space-y-2"></div>
+          </button>
+
+
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="shrink-0 px-6 py-3 text-xs text-gray-500 flex items-center justify-between">
+        <span id="footer-copy"></span>
+        <span class="hidden sm:inline opacity-60">Crafted with passion & precision</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Floating Detail Panel -->
+  <div id="panel-backdrop" class="fixed inset-0 z-40 opacity-0 pointer-events-none" aria-hidden="true"></div>
+  <div id="detail-panel"
+    class="fixed z-50 top-4 bottom-4 left-4 right-4 md:top-8 md:bottom-8 md:left-1/2 md:-translate-x-1/2 md:w-[740px] md:max-w-[90vw] max-h-[calc(100dvh-2rem)] overflow-y-auto glass rounded-2xl p-6 md:p-8 opacity-0 scale-95 pointer-events-none"
+    role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
+    <div class="flex items-center justify-between mb-6">
+      <h2 id="panel-title" class="font-display text-xl md:text-2xl font-bold gradient-text"></h2>
+      <button id="panel-close" class="nav-item" aria-label="Close panel">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="panel-body"></div>
+  </div>
+
+  <!-- Mobile Nav Menu -->
+  <div id="mobile-menu"
+    class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+    aria-hidden="true">
+    <div class="absolute top-4 right-4 w-64 glass rounded-2xl p-4 flex flex-col gap-1">
+      <button data-card="about" class="mobile-nav-item"><i data-lucide="user" class="w-5 h-5"></i>About</button>
+      <button data-card="skills" class="mobile-nav-item"><i data-lucide="layers" class="w-5 h-5"></i>Skills</button>
+      <button data-card="projects" class="mobile-nav-item"><i data-lucide="layout-dashboard"
+          class="w-5 h-5"></i>Projects</button>
+      <button data-card="experience" class="mobile-nav-item"><i data-lucide="briefcase"
+          class="w-5 h-5"></i>Experience</button>
+
+      <button data-card="contact" class="mobile-nav-item"><i data-lucide="mail" class="w-5 h-5"></i>Contact</button>
+      <div class="h-px my-1 divider" style="background: var(--card-border)"></div>
+      <button id="mobile-theme-toggle" class="mobile-nav-item"><i data-lucide="sun-moon" class="w-5 h-5"></i>Toggle
+        Theme</button>
+      <button id="mobile-menu-close" class="mobile-nav-item" style="color: var(--text-muted)"><i data-lucide="x"
+          class="w-5 h-5"></i>Close</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] rounded-xl px-4 py-2 text-sm flex items-center gap-2 opacity-0 translate-y-2 transition-all duration-300 pointer-events-none"
+    aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
