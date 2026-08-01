@@ -13,8 +13,8 @@ const profile = {
   },
   socials: [
     { name: "GitHub", url: "https://github.com/kpabasara12003", icon: "github" },
-    { name: "LinkedIn", url: "https://linkedin.com", icon: "linkedin" },
-    { name: "Portfolio", url: "https://alexrivera.design", icon: "globe" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/kusumindapabasara/", icon: "linkedin" },
+    { name: "Portfolio", url: "https://", icon: "globe" },
   ],
   typedStrings: [
   "Engineering scalable backend systems.",
@@ -121,20 +121,20 @@ about: {
       icon: "palette",
     },
     {
-      title: "FlowBoard",
-      description: "A real-time project management dashboard with live collaboration, drag-and-drop, and customizable Kanban views.",
-      tags: ["Next.js", "GSAP", "WebSocket"],
-      type: "Web App",
-      link: "#",
-      icon: "layout-dashboard",
-    },
-    {
-      title: "Motion Toolkit",
-      description: "Open source library of 40+ GSAP and CSS animation presets for React. 2k+ GitHub stars.",
-      tags: ["Open Source", "Animation", "React"],
-      type: "Library",
-      link: "#",
-      icon: "sparkles",
+    "title": "TrustCare Elderly Care Management System",
+    "description": "A comprehensive elderly care platform featuring two Flutter mobile applications and web applications with disrtributed backend systems, a FastAPI backend, AI-powered healthcare assistant with RAG and Azure AI Search, medication reminders, real-time notifications, and secure caregiver-elder management.",
+    "tags": [
+      "Flutter",
+      "FastAPI",
+      "MSSQL",
+      "Azure AI Search",
+      "RAG",
+      "Docker",
+      "Firebase FCM"
+    ],
+    "type": "Healthcare System",
+    "link": "https://github.com/CGP-Group-31",
+    "icon": "heart"
     },
     {
       title: "Aria Kit",
@@ -147,25 +147,11 @@ about: {
   ],
   experience: [
     {
-      role: "Senior UI/UX Frontend Engineer",
-      company: "Vercel",
-      duration: "2022 — Present",
+      role: "",
+      company: "",
+      duration: "",
       description:
-        "Architected the design system powering vercel.com. Improved design-to-code handoff by 60% and reduced LCP by 1.4s through advanced performance optimizations.",
-    },
-    {
-      role: "Frontend Engineer",
-      company: "Linear",
-      duration: "2020 — 2022",
-      description:
-        "Crafted fluid, keyboard-first UI for Linear's issue management platform. Led motion design implementation for all interactive transitions.",
-    },
-    {
-      role: "UI Developer",
-      company: "Stripe",
-      duration: "2018 — 2020",
-      description:
-        "Built and maintained the Stripe Dashboard's component library. Shipped several revenue-critical analytics views used by millions of merchants.",
+        "",
     },
   ],
 
@@ -179,6 +165,49 @@ const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
 /* ── 3. UTILITIES ───────────────────────────────────────────────── */
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const prefersDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+function getIconHTML(key, extraClass = "") {
+  const brands = {
+    github: "fa-brands fa-github",
+    linkedin: "fa-brands fa-linkedin",
+    dribbble: "fa-brands fa-dribbble",
+  };
+
+  if (brands[key]) {
+    return `<i class="${brands[key]} ${extraClass}"></i>`;
+  }
+
+  const symbolMap = {
+    "pen-tool": "edit",
+    user: "person",
+    layers: "layers",
+    "layout-dashboard": "dashboard",
+    briefcase: "work",
+    mail: "mail",
+    "sun-moon": "contrast",
+    menu: "menu",
+    download: "download",
+    x: "close",
+    "arrow-up-right": "arrow_outward",
+    "arrow-right": "arrow_forward",
+    "chevron-right": "chevron_right",
+    "check-circle-2": "check_circle",
+    "check-circle": "check_circle",
+    cpu: "memory",
+    database: "database",
+    network: "hub",
+    brain: "psychology",
+    rocket: "rocket_launch",
+    palette: "palette",
+    heart: "favorite",
+    "code-2": "code",
+    "external-link": "open_in_new",
+    globe: "language"
+  };
+
+  const symbol = symbolMap[key] || key;
+  return `<span class="material-symbols-outlined ${extraClass}" style="font-size: inherit; line-height: inherit; display: inline-flex; align-items: center; justify-content: center;">${symbol}</span>`;
+}
 
 const animateCounter = (el, target, duration = 1400) => {
   if (prefersReducedMotion()) { el.textContent = target + (el.dataset.suffix || ""); return; }
@@ -222,8 +251,7 @@ function initTheme() {
 /* ── 5. TOAST ───────────────────────────────────────────────────── */
 function showToast(message, icon = "check-circle-2") {
   const toast = $("#toast");
-  toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 text-primary"></i><span>${message}</span>`;
-  lucide.createIcons({ nodes: [toast] });
+  toast.innerHTML = `${getIconHTML(icon, "text-[16px] text-primary")}<span>${message}</span>`;
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 2000);
 }
@@ -316,7 +344,6 @@ function renderProfile() {
     const fb = $("#profile-img-fallback");
     fb.classList.remove("hidden");
     fb.style.display = "flex";
-    lucide.createIcons();
   };
 
   $("#btn-resume").href = p.resumeUrl;
@@ -392,7 +419,7 @@ function renderContactPreview() {
     a.target = "_blank";
     a.className = "btn-secondary";
     a.setAttribute("aria-label", s.name);
-    a.innerHTML = `<i data-lucide="${s.icon}" class="w-4 h-4"></i>`;
+    a.innerHTML = getIconHTML(s.icon, "text-[16px]");
     container.appendChild(a);
   });
 }
@@ -409,14 +436,14 @@ function buildAbout() {
   const values = a.values.map(v => `
     <div class="flex items-center gap-3 p-3 rounded-xl" style="background: var(--primary-dim); border: 1px solid var(--primary-border)">
       <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--card-bg)">
-        <i data-lucide="${v.icon}" class="w-4 h-4 text-primary"></i>
+        ${getIconHTML(v.icon, "text-[16px] text-primary")}
       </div>
       <span class="text-sm font-medium">${v.label}</span>
     </div>`).join("");
 
   const focus = a.focus.map(f => `
     <li class="flex items-start gap-2 text-sm text-gray-300">
-      <i data-lucide="chevron-right" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>${f}
+      ${getIconHTML("chevron-right", "text-[16px] text-primary mt-0.5 shrink-0")}${f}
     </li>`).join("");
 
   const interests = a.interests.map(i => `<span class="skill-pill">${i}</span>`).join("");
@@ -493,7 +520,7 @@ function buildProjects() {
     <div class="project-card">
       <div class="flex items-start gap-3 mb-3">
         <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: var(--primary-dim); border: 1px solid var(--primary-border)">
-          <i data-lucide="${proj.icon}" class="w-5 h-5 text-primary"></i>
+          ${getIconHTML(proj.icon, "text-[20px] text-primary")}
         </div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between gap-2">
@@ -507,7 +534,7 @@ function buildProjects() {
         ${proj.tags.map(t => `<span class="skill-pill">${t}</span>`).join("")}
       </div>
       <a href="${proj.link}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
-        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>View Project
+        ${getIconHTML("external-link", "text-[14px] mr-1.5")}View Project
       </a>
     </div>`).join("");
 
@@ -535,7 +562,7 @@ function buildContact() {
   const socials = profile.socials.map(s => `
     <a href="${s.url}" target="_blank" class="glass rounded-xl p-4 flex items-center gap-3 group" style="transition: border-color 0.2s; border: 1px solid var(--card-border)" onmouseover="this.style.borderColor='var(--primary-border)'" onmouseout="this.style.borderColor='var(--card-border)'">
       <div class="w-10 h-10 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform" style="background: var(--primary-dim); border: 1px solid var(--primary-border)">
-        <i data-lucide="${s.icon}" class="w-5 h-5 text-primary"></i>
+        ${getIconHTML(s.icon, "text-[20px] text-primary")}
       </div>
       <div class="min-w-0">
         <div class="text-xs" style="color: var(--text-faint)">${s.name}</div>
@@ -550,13 +577,13 @@ function buildContact() {
       </p>
       <a href="mailto:${profile.personal.email}" class="flex items-center gap-3 p-4 rounded-xl group" style="background: var(--primary-dim); border: 1px solid var(--primary-border); transition: box-shadow 0.2s ease" onmouseover="this.style.boxShadow='0 0 24px var(--primary-glow)'" onmouseout="this.style.boxShadow='none'">
         <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: var(--primary); ">
-          <i data-lucide="mail" class="w-5 h-5" style="color: #fff"></i>
+          ${getIconHTML("mail", "text-[20px] text-white flex items-center justify-center")}
         </div>
         <div>
           <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary)">Email</div>
           <div class="text-sm font-medium">${profile.personal.email}</div>
         </div>
-        <i data-lucide="arrow-right" class="w-4 h-4 text-primary ml-auto group-hover:translate-x-1 transition-transform"></i>
+        ${getIconHTML("arrow-right", "text-[16px] text-primary ml-auto group-hover:translate-x-1 transition-transform")}
       </a>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${socials}</div>
     </div>`;
@@ -590,7 +617,6 @@ function initPanel() {
     currentCard = key;
     title.textContent = def.title;
     body.innerHTML = def.body();
-    lucide.createIcons({ nodes: [panel] });
 
     backdrop.classList.add("open");
     panel.classList.add("open");
@@ -745,7 +771,6 @@ function initAll() {
   renderContactPreview();
 
   renderFooter();
-  lucide.createIcons();
   initCopyEmail();
   initPanel();
   initMobileMenu();
