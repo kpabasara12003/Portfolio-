@@ -1,0 +1,79 @@
+{{define "content"}}
+<div class="page-header">
+    <h1 class="page-title">{{if .IsNew}}New Note{{else}}Edit Note{{end}}</h1>
+    <a href="/notes" class="btn btn-ghost">← Back</a>
+</div>
+
+<form class="edit-form" action="{{if .IsNew}}/notes{{else}}/notes/{{.Note.ID}}{{end}}" method="POST">
+    <div class="form-group">
+        <label for="title">Title</label>
+        <input id="title" type="text" name="title" value="{{.Note.Title}}" placeholder="Note title…" required>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group flex-1">
+            <label for="tags">Tags <span class="hint">(comma-separated)</span></label>
+            <input id="tags" type="text" name="tags" value="{{.Note.Tags}}" placeholder="research, idea, question">
+        </div>
+        <div class="form-group">
+            <label>Visibility</label>
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="visibility" value="shared" {{if ne .Note.Visibility "private"
+                        }}checked{{end}}> Shared
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="visibility" value="private" {{if eq .Note.Visibility "private"
+                        }}checked{{end}}> Private
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Markdown toolbar ── -->
+    <div class="editor-toolbar" id="mdToolbar">
+        <button type="button" class="tbr-btn" data-md="bold" title="Bold">B</button>
+        <button type="button" class="tbr-btn tbr-italic" data-md="italic" title="Italic">I</button>
+        <button type="button" class="tbr-btn" data-md="heading" title="Heading 2">H₂</button>
+        <span class="tbr-divider"></span>
+        <button type="button" class="tbr-btn" data-md="link" title="Link">↗</button>
+        <button type="button" class="tbr-btn" data-md="code" title="Inline code">`</button>
+        <button type="button" class="tbr-btn" data-md="codeblock" title="Code block">⌨</button>
+        <span class="tbr-divider"></span>
+        <button type="button" class="tbr-btn" data-md="ul" title="Bullet list">• —</button>
+        <button type="button" class="tbr-btn" data-md="ol" title="Numbered list">1.</button>
+        <button type="button" class="tbr-btn" data-md="quote" title="Blockquote">"</button>
+        <span class="tbr-divider"></span>
+        <button type="button" class="tbr-btn" data-md="hr" title="Divider">—</button>
+    </div>
+
+    <div class="editor-wrap">
+        <div class="editor-panel">
+            <div class="panel-label">Markdown</div>
+            <textarea id="noteContent" name="content" class="editor lora-text" placeholder="Write in Markdown…"
+                rows="22">{{.Note.Content}}</textarea>
+        </div>
+        <div class="preview-panel" id="preview">
+            <div class="panel-label">
+                Preview
+                <button type="button" class="btn btn-xs btn-ghost" id="previewToggle">Hide</button>
+            </div>
+            <div id="previewContent" class="preview-body lora-text"></div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="/notes" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary">{{if .IsNew}}Create Note{{else}}Save Changes{{end}}</button>
+        {{if not .IsNew}}
+        <form action="/notes/{{.Note.ID}}/delete" method="POST" class="inline-form" data-confirm="Delete this note?">
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+        {{end}}
+    </div>
+</form>
+<script>
+    initMarkdownPreview('noteContent', 'previewContent', 'previewToggle', 'preview');
+    initEditorToolbar('noteContent');
+</script>
+{{end}}

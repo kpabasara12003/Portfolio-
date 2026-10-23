@@ -136,14 +136,7 @@ about: {
     "link": "https://github.com/CGP-Group-31",
     "icon": "heart"
     },
-    {
-      title: "Aria Kit",
-      description: "Headless, fully accessible UI primitives for React with zero styling dependencies.",
-      tags: ["Accessibility", "React", "Headless UI"],
-      type: "Library",
-      link: "#",
-      icon: "code-2",
-    },
+    
   ],
   experience: [
     {
@@ -155,7 +148,7 @@ about: {
     },
   ],
 
-  footer: "© 2026 Pabasara Jayawickrama. Designed & built with intention.",
+  footer: "© 2026 Pabasara Jayawickrama.",
 };
 
 /* ── 2. DOM HELPERS ─────────────────────────────────────────────── */

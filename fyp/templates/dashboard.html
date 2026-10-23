@@ -1,0 +1,114 @@
+{{define "content"}}
+
+<div class="scope-card">
+    <div class="scope-header">
+        <div class="scope-header-left">
+            <span class="scope-label-tag">Final Year Project</span>
+            <h2 class="scope-project-name">Your Project Title Here</h2>
+        </div>
+        <span class="scope-status-pill">In Progress</span>
+    </div>
+    <p class="scope-desc">
+        Brief description of your research scope and key objectives. What problem are you solving?
+        What is the expected outcome? Edit <code>templates/dashboard.html</code> to personalise this card.
+    </p>
+    <div class="scope-chips">
+        <span class="scope-chip">Supervisor: Dr. Name</span>
+        <span class="scope-chip">Submission: Month 2027</span>
+        <span class="scope-chip">Module: CS4000</span>
+    </div>
+</div>
+
+<!-- ── Quick actions ── -->
+<div class="page-header" style="margin-top:22px">
+    <h2 class="section-h2">Overview</h2>
+    <div class="page-actions">
+        <a href="/notes/new" class="btn btn-sm btn-ghost">+ Note</a>
+        <a href="/meetings/new" class="btn btn-sm btn-ghost">+ Meeting</a>
+        <a href="/resources/new" class="btn btn-sm btn-primary">+ Resource</a>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+
+    <!-- Recent Notes -->
+    <section class="dash-section">
+        <div class="section-head">
+            <h2>Recent Notes</h2>
+            <a href="/notes" class="section-link">All →</a>
+        </div>
+        {{if .Notes}}
+        <ul class="item-list">
+            {{range .Notes}}
+            <li class="item-row">
+                <a href="/notes/{{.ID}}" class="item-title">{{.Title}}</a>
+                <div class="item-meta">
+                    {{if .Tags}}<span class="tag-list">{{.Tags}}</span>{{end}}
+                    {{if eq .Visibility "private"}}
+                    <span class="badge badge-dim">private</span>
+                    {{else}}
+                    <span class="badge badge-ok">shared</span>
+                    {{end}}
+                    <span class="text-muted">{{formatDate .UpdatedAt}}</span>
+                </div>
+                {{if .Content}}<p class="item-excerpt">{{truncate .Content 100}}</p>{{end}}
+            </li>
+            {{end}}
+        </ul>
+        {{else}}
+        <p class="empty-state">No notes yet. <a href="/notes/new">Create one →</a></p>
+        {{end}}
+    </section>
+
+    <!-- Recent Meetings -->
+    <section class="dash-section">
+        <div class="section-head">
+            <h2>Recent Meetings</h2>
+            <a href="/meetings" class="section-link">All →</a>
+        </div>
+        {{if .Meetings}}
+        <ul class="item-list">
+            {{range .Meetings}}
+            <li class="item-row">
+                <a href="/meetings/{{.ID}}/view" class="item-title">{{.Title}}</a>
+                <div class="item-meta">
+                    {{if .MeetingDate}}<span class="badge badge-date">{{.MeetingDate}}</span>{{end}}
+                    <span class="text-muted">{{formatDate .CreatedAt}}</span>
+                </div>
+                {{if .Agenda}}<p class="item-excerpt">{{truncate .Agenda 80}}</p>{{end}}
+            </li>
+            {{end}}
+        </ul>
+        {{else}}
+        <p class="empty-state">No meetings yet. <a href="/meetings/new">Schedule one →</a></p>
+        {{end}}
+    </section>
+
+    <!-- Recent Resources -->
+    <section class="dash-section dash-section-full">
+        <div class="section-head">
+            <h2>Recent Resources</h2>
+            <a href="/resources" class="section-link">All →</a>
+        </div>
+        {{if .Resources}}
+        <ul class="resource-list">
+            {{range .Resources}}
+            <li class="resource-row">
+                <div class="resource-info">
+                    <a href="/resources/{{.ID}}" class="item-title">{{.Title}}</a>
+                    {{if .Description}}<p class="text-muted small">{{truncate .Description 80}}</p>{{end}}
+                </div>
+                <div class="resource-right">
+                    <span class="badge badge-category">{{.Category}}</span>
+                    {{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener" class="ext-link">↗</a>{{end}}
+                </div>
+            </li>
+            {{end}}
+        </ul>
+        {{else}}
+        <p class="empty-state">No resources yet. <a href="/resources/new">Add one →</a></p>
+        {{end}}
+    </section>
+
+</div>
+{{end}}

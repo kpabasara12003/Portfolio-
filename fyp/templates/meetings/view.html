@@ -1,0 +1,68 @@
+{{define "content"}}
+<div class="page-header">
+    <div class="page-header-left">
+        <a href="/meetings" class="back-link"> Meetings</a>
+        <h1 class="page-title">{{.Meeting.Title}}</h1>
+        {{if .Meeting.MeetingDate}}<span class="badge badge-date-lg">{{.Meeting.MeetingDate}}</span>{{end}}
+    </div>
+    <a href="/meetings/{{.Meeting.ID}}" class="btn btn-ghost btn-sm">Edit</a>
+</div>
+
+<div class="view-sections">
+
+    {{if .Meeting.Agenda}}
+    <section class="view-section">
+        <h2 class="view-section-title">
+            <span class="view-section-icon">☰</span> Agenda &amp; Questions
+        </h2>
+        <div class="view-section-body lora-text">{{nl2br .Meeting.Agenda}}</div>
+    </section>
+    {{end}}
+
+    {{if .Meeting.Discussion}}
+    <section class="view-section">
+        <h2 class="view-section-title">
+            <span class="view-section-icon">◎</span> Discussion Notes
+        </h2>
+        <div class="view-section-body lora-text">{{nl2br .Meeting.Discussion}}</div>
+    </section>
+    {{end}}
+
+    {{if .Meeting.Feedback}}
+    <section class="view-section view-section-accent">
+        <h2 class="view-section-title">
+            <span class="view-section-icon">✦</span> Lecturer Feedback
+        </h2>
+        <div class="view-section-body lora-text">{{nl2br .Meeting.Feedback}}</div>
+    </section>
+    {{end}}
+
+    {{if .Meeting.Decisions}}
+    <section class="view-section view-section-ok">
+        <h2 class="view-section-title">
+            <span class="view-section-icon">✓</span> Decisions &amp; Next Steps
+        </h2>
+        <div class="view-section-body lora-text">{{nl2br .Meeting.Decisions}}</div>
+    </section>
+    {{end}}
+
+    {{if not (or .Meeting.Agenda .Meeting.Discussion .Meeting.Feedback .Meeting.Decisions)}}
+    <div class="empty-page">
+        <p>No content recorded yet.</p>
+        <a href="/meetings/{{.Meeting.ID}}" class="btn btn-primary">Add notes →</a>
+    </div>
+    {{end}}
+
+</div>
+
+<div class="view-footer">
+    <span class="text-muted">Created {{formatDate .Meeting.CreatedAt}}</span>
+    <div class="view-footer-actions">
+        <form action="/meetings/{{.Meeting.ID}}/delete" method="POST" class="inline-form"
+            data-confirm="Delete this meeting record?">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+        </form>
+        <a href="/meetings/{{.Meeting.ID}}" class="btn btn-sm btn-primary">Edit Meeting</a>
+    </div>
+</div>
+{{end}}
