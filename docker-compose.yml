@@ -1,0 +1,26 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio-stack
+    ports:
+      - "80:80"
+    volumes:
+      - ./fyp/data:/data
+    environment:
+      - DB_PATH=/data/portal.db
+      - PORT=8080
+      - SESSION_SECRET=${SESSION_SECRET:-please-change-this-secret-key-32ch}
+      - APP_PASSWORD=${APP_PASSWORD:-changeme}
+    restart: unless-stopped
+    mem_limit: 512m
+
+# HTTPS later (certbot, host-side):
+#   1. docker compose down
+#   2. sudo certbot certonly --standalone -d yourdomain.com   (needs port 80 free)
+#   3. add volume  ./certs:/etc/letsencrypt:ro
+#   4. enable the 443 ssl server block in nginx.conf
+#   5. docker compose up -d
+#
+# Variables come from a root .env (copy from fyp/.env.example).

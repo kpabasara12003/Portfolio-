@@ -81,6 +81,7 @@ func buildRenderer() (*Renderer, error) {
 		"meetings/view":  "templates/meetings/view.html",
 		"resources/list": "templates/resources/list.html",
 		"resources/edit": "templates/resources/edit.html",
+		"contacts/list":  "templates/contacts/list.html",
 	}
 	for name, pagePath := range pages {
 		t, err := template.New("layout").Funcs(funcMap).ParseFiles(
@@ -145,13 +146,14 @@ func main() {
 	h := handlers.New(database, store)
 
 	// Public
+	e.POST("/api/contact", h.ContactSubmit)
 	e.GET("/login", h.LoginPage)
 	e.POST("/login", h.LoginSubmit)
 	e.POST("/logout", h.Logout)
 
 	// Protected
 	p := e.Group("", authmw.RequireAuth(store))
-	p.GET("/", h.Dashboard)
+	p.GET("/dashboard", h.Dashboard)
 
 	p.GET("/notes", h.ListNotes)
 	p.GET("/notes/new", h.NewNote)
@@ -174,6 +176,9 @@ func main() {
 	p.GET("/resources/:id", h.EditResource)
 	p.POST("/resources/:id", h.UpdateResource)
 	p.POST("/resources/:id/delete", h.DeleteResource)
+
+	p.GET("/contacts", h.ListContactMessages)
+	p.POST("/contacts/:id/delete", h.DeleteContactMessage)
 
 	log.Printf("Listening on :%s", port)
 	e.Logger.Fatal(e.Start(":" + port))

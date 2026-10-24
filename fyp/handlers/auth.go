@@ -144,7 +144,7 @@ func (h *Handlers) LoginSubmit(c echo.Context) error {
 	sess, _ := h.getSession(c)
 	sess.Values["authenticated"] = true
 	_ = sess.Save(c.Request(), c.Response())
-	return c.Redirect(http.StatusFound, "/")
+	return c.Redirect(http.StatusFound, "/dashboard")
 }
 
 func (h *Handlers) Logout(c echo.Context) error {

@@ -48,6 +48,14 @@ type ResourceGroup struct {
 	Resources []Resource
 }
 
+type ContactMessage struct {
+	ID        int64
+	Name      string
+	Email     string
+	Message   string
+	CreatedAt time.Time
+}
+
 // ──────────────────────────── Open / Migrate ────────────────────────────
 
 func Open(path string) (*DB, error) {
@@ -92,6 +100,13 @@ func (db *DB) migrate() error {
 			description TEXT NOT NULL DEFAULT '',
 			category    TEXT NOT NULL DEFAULT 'Other',
 			created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+		)`,
+		`CREATE TABLE IF NOT EXISTS contact_messages (
+			id         INTEGER PRIMARY KEY AUTOINCREMENT,
+			name       TEXT NOT NULL DEFAULT '',
+			email      TEXT NOT NULL DEFAULT '',
+			message    TEXT NOT NULL DEFAULT '',
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 		)`,
 	}
 	for _, s := range stmts {
@@ -379,4 +394,46 @@ func (db *DB) RecentResources(n int) ([]Resource, error) {
 		out = append(out, r)
 	}
 	return out, nil
+}
+
+// ──────────────────────────── Contact messages ────────────────────────────
+
+func scanContactMessage(rows *sql.Rows) (ContactMessage, error) {
+	var m ContactMessage
+	return m, rows.Scan(&m.ID, &m.Name, &m.Email, &m.Message, &m.CreatedAt)
+}
+
+func (db *DB) CreateContactMessage(name, email, message string) (int64, error) {
+	res, err := db.Exec(
+		"INSERT INTO contact_messages(name,email,message) VALUES(?,?,?)",
+		name, email, message,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return res.LastInsertId()
+}
+
+func (db *DB) ListContactMessages() ([]ContactMessage, error) {
+	rows, err := db.Query(
+		"SELECT id,name,email,message,created_at FROM contact_messages ORDER BY created_at DESC",
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []ContactMessage
+	for rows.Next() {
+		m, err := scanContactMessage(rows)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, m)
+	}
+	return out, nil
+}
+
+func (db *DB) DeleteContactMessage(id int64) error {
+	_, err := db.Exec("DELETE FROM contact_messages WHERE id=?", id)
+	return err
 }

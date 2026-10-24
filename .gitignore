@@ -1,2 +1,21 @@
+.env
+.env.*
+!.env.example
 *.json
-*.vs code
+# ── Runtime data / SQLite ──
+fyp/data/
+*.db
+*.db-shm
+*.db-wal
+
+# ── Build artifacts ──
+fyp/portal
+*.exe
+
+# ── IDE / editor ──
+.vscode/
+.idea/
+
+# ── OS junk ──
+Thumbs.db
+.DS_Store
